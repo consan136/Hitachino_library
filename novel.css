@@ -1,0 +1,355 @@
+/* =========================================================
+   Theme Tokens（ここだけ触れば全体が変わる）
+   ========================================================= */
+:root{
+  /* typography */
+  --font-body: "Klee One", serif;
+  --text: #333;
+
+  /* background */
+  --bg: radial-gradient(1200px 800px at 30% 20%, #eef3f7 0%, #dbe4eb 55%, #cfd8e0 100%);
+
+  /* rain overlay */
+  --rain-opacity: 0.25;
+
+  /* panels */
+  --panel: #fff;
+  --panel-text: #333;
+  --panel-shadow: 0 2px 15px rgba(0,0,0,0.05);
+  --panel-border: transparent;
+
+  /* links / buttons */
+  --link: #555;
+  --btn-bg: rgba(255,255,255,0.6);
+  --btn-border: #ccc;
+
+  /* accent（強調ボタンや目次ボタン） */
+  --accent: #8c3a3a;
+  --accent-text: #fff;
+
+  /* minor */
+  --muted: #666;
+  --page-number: #ccc;
+
+  /* layout */
+  --container-max: 900px;
+  --novel-max: 1000px;
+}
+
+/* dark mode overrides */
+body.dark-mode{
+  --text: #ccc;
+  --bg: radial-gradient(circle, #2a2a2a 0%, #111111 100%);
+
+  --rain-opacity: 0.08;
+
+  --panel: #242424;
+  --panel-text: #ddd;
+  --panel-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  --panel-border: #333;
+
+  --link: #bbb;
+  --btn-bg: #333;
+  --btn-border: #444;
+
+  --accent: #4a6fa5;
+  --accent-text: #fff;
+
+  --muted: #bdbdbd;
+  --page-number: #e6e6e6;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  margin: 0;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Rain layer */
+body::before{
+  content: "";
+  position: fixed;
+  inset: -20vh -20vw;
+  pointer-events: none;
+  opacity: var(--rain-opacity);
+  background-image:
+    repeating-linear-gradient(105deg,
+      rgba(255,255,255,0) 0 18px,
+      rgba(255,255,255,.35) 18px 19px
+    ),
+    repeating-linear-gradient(105deg,
+      rgba(255,255,255,0) 0 42px,
+      rgba(255,255,255,.18) 42px 43px
+    );
+  filter: blur(.2px);
+  z-index: -1;
+  transition: opacity 0.5s;
+}
+
+/* =========================================================
+   Layout
+   ========================================================= */
+.page-container{
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* =========================================================
+   Headings
+   ========================================================= */
+h1{
+  margin-bottom: 0;
+  letter-spacing: 0.2em;
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.author{
+  margin-top: 10px;   /* ←これを追加 */
+  margin-bottom: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* =========================================================
+   Novel block（縦書き本文）
+   ========================================================= */
+.novel-block{
+  writing-mode: vertical-rl;
+  -ms-writing-mode: tb-rl;
+
+  /* 固定700pxを廃止：端末差に強い */
+  height: 731px;
+
+  width: 100%;
+  max-width: var(--novel-max);
+
+  background-color: var(--panel);
+  color: var(--panel-text);
+
+  padding: 40px 60px 40px 120px;
+  box-shadow: var(--panel-shadow);
+  border: 1px solid var(--panel-border);
+
+  font-size: 1.1rem;
+  line-height: 2.0;
+  letter-spacing: 0.1em;
+
+  /* まだページ分割していないなら auto 推奨。
+     分割済みなら hidden に戻してOK */
+  overflow: hidden;
+
+  position: relative;
+  box-sizing: border-box;
+  margin: 0 auto;
+
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s, border-color 0.3s;
+
+  /* ぶら下げ（効かない環境もあるので“補助”として） */
+  hanging-punctuation: last;
+  line-break: strict;
+}
+
+.novel-block p{
+  margin: 0;
+  text-align: start;
+}
+
+
+/* 傍点 */
+em.bouten{
+  font-style: normal;
+  text-emphasis: filled sesame;
+  -webkit-text-emphasis: filled sesame;
+  color: inherit;
+}
+
+/* 文末揃え */
+.align-end{
+  text-align: right;
+  margin-top: 2em;
+}
+
+.page-number{
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: var(--page-number);
+  writing-mode: horizontal-tb;
+}
+
+/* raw hide */
+#raw-content{ display: none; }
+
+/* =========================================================
+   Theme Button（右上）
+   ========================================================= */
+.theme-btn{
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  padding: 8px 12px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: sans-serif;
+  z-index: 1100;
+  opacity: 0.85;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  font-size: 0.8rem;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.theme-btn:hover{ opacity: 1; transform: translateY(-1px); }
+
+/* =========================================================
+   Navigation（前/目次/次 + 戻る）
+   ========================================================= */
+.nav-links{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  max-width: 600px;
+  margin: 40px auto 5px auto;
+}
+
+.nav-links a,
+.back-link a{
+  text-decoration: none;
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 30px;
+  transition: 0.2s;
+  font-size: 0.9rem;
+  text-align: center;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--link);
+}
+
+.nav-links a:last-child{
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: bold;
+}
+
+.back-link{
+  text-align: center;
+  margin-top: 5px;
+  margin-bottom: 60px;
+}
+
+.back-link a{
+  background: #f8f9fa;
+  color: #666;
+  border-color: #ddd;
+  min-width: 150px;
+}
+
+/* dark mode back button tweak */
+body.dark-mode .back-link a{
+  background: #2d3e2d;
+  color: #9dbd9d;
+  border-color: #3e4e3e;
+}
+
+.nav-links a:hover,
+.back-link a:hover{
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   Side Menu（目次）: hover依存をやめて .open で開閉も可能に
+   ========================================================= */
+.side-menu{
+  position: fixed;
+  top: 50px;
+  left: -200px;
+  width: 200px;
+  height: auto;
+  max-height: 80vh;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  transition: left 0.25s ease;
+  z-index: 1200;
+  border-radius: 0 10px 10px 0;
+  overflow: visible;
+}
+
+/* PCはhoverでも開く / スマホはJSで.openを付ける */
+.side-menu:hover,
+.side-menu.open{
+  left: 0;
+}
+
+.menu-toggle{
+  position: absolute;
+  right: -35px;
+  top: 0;
+  width: 35px;
+  padding: 15px 5px;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  writing-mode: vertical-rl;
+  cursor: pointer;
+  border-radius: 0 5px 5px 0;
+  font-size: 0.8rem;
+}
+
+/* =========================================================
+   Side Menu（目次）の改善：現在地を優しく示す
+   ========================================================= */
+
+/* 「今読んでいる話」のデザイン（栞案） */
+.menu-content a.current {
+  color: #ddd !important; /* 文字色を少し明るくしてハッキリさせる */
+  font-weight: normal;
+}
+
+.menu-content a.current::before {
+  content: "☕"; /* 栞の絵文字 */
+  font-size: 0.9rem; /* 大きすぎないサイズ */
+  margin-right: 8px; /* 文字との隙間 */
+  display: inline-block;
+
+  vertical-align: middle;
+}
+
+/* 縦線は不要になったので、元の設定から消しておく */
+.menu-content a {
+  border-left: none !important;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 600px){
+  .novel-block{
+    padding: 20px 15px;
+    font-size: 1.0rem;
+    line-height: 1.8;
+    height: 70vh;
+  }
+  .page-container{
+    padding-top: 60px;
+  }
+}
